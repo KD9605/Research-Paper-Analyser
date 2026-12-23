@@ -7,7 +7,7 @@ from langchain_text_splitters import (
 # Structure-Aware Recursive Chunking:
 def structure_aware_recursive_chunking():
     # Parse the PDF into Structured Markdown
-    md_text = pymupdf4llm.to_markdown("./data/rp1.pdf", use_ocr=False)
+    md_text = pymupdf4llm.to_markdown("./data/rp4.pdf", use_ocr=False)
 
     # Two-Stage Recursive Chunking
     # 1. logical structures
