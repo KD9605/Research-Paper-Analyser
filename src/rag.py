@@ -1,15 +1,15 @@
 import os
+from pathlib import Path
 from typing import Any
+
 from dotenv import load_dotenv
-from google import genai
 from google.genai import types
 
-from retrieval import hybrid_search
+from src.embeddings import _call_with_retry, _get_client
+from src.retrieval import hybrid_search
 
-load_dotenv()
-
-GENERATION_MODEL = "gemini-2.5-flash"
-client = genai.Client(api_key=os.getenv("GEMINI_API_KEY"))
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+load_dotenv(PROJECT_ROOT / ".env")
 
 SYSTEM_INSTRUCTION = """You are a precise research paper assistant.
 Answer the user's question using ONLY the provided context chunks.
@@ -19,37 +19,53 @@ Rules:
 3. Keep the answer concise, technical, and well-structured."""
 
 
+def get_generation_model() -> str:
+    return os.getenv("GENERATION_MODEL_NAME", "gemini-2.5-flash")
+
+
 def format_context(chunks: list[dict[str, Any]]) -> str:
     formatted = []
     for i, chunk in enumerate(chunks, start=1):
-        meta = chunk["metadata"]
+        meta = chunk.get("metadata") or {}
+        source_file = meta.get("source_file", "unknown")
+        page = meta.get("page", "?")
+        section_title = meta.get("section_title", "Body")
         header = (
-            f"[Chunk {i}] Source: {meta['source_file']} | "
-            f"Page: {meta['page']} | Section: {meta['section_title']}"
+            f"[Chunk {i}] Source: {source_file} | "
+            f"Page: {page} | Section: {section_title}"
         )
-        formatted.append(f"{header}\n{chunk['text']}")
+        formatted.append(f"{header}\n{chunk.get('text', '')}")
     return "\n\n---\n\n".join(formatted)
 
 
 def generate_answer(
     query: str,
     retrieved_chunks: list[dict[str, Any]],
-    model: str = GENERATION_MODEL,
+    model: str | None = None,
 ) -> str:
+    if not retrieved_chunks:
+        return "Not found in the provided papers."
+
+    target_model = model or get_generation_model()
+    client = _get_client()
     context_block = format_context(retrieved_chunks)
     prompt = f"""Context:
 {context_block}
 
 Question: {query}"""
 
-    response = client.models.generate_content(
-        model=model,
-        contents=prompt,
-        config=types.GenerateContentConfig(
-            system_instruction=SYSTEM_INSTRUCTION,
-            temperature=0.0,
-        ),
+    response = _call_with_retry(
+        lambda: client.models.generate_content(
+            model=target_model,
+            contents=prompt,
+            config=types.GenerateContentConfig(
+                system_instruction=SYSTEM_INSTRUCTION,
+                temperature=0.0,
+            ),
+        )
     )
+    if not response.text:
+        raise RuntimeError("Generation model returned an empty response.")
     return response.text
 
 
