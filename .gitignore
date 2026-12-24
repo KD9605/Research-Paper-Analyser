@@ -1,0 +1,10 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+chroma_db/
+bm25_indexed/
+.ipynb_checkpoints/
+*.egg-info/
+build/
+dist/
