@@ -1,0 +1,107 @@
+[
+  {
+    "id": "q1",
+    "type": "factoid",
+    "question": "What exact match accuracy, BERTScore-F1, and faithfulness did DF-GRAPH achieve compared to Naive RAG?",
+    "ground_truth": "DF-GRAPH achieved 57.23% exact match accuracy, 0.859 BERTScore-F1, and 0.561 faithfulness, compared to Naive RAG's 40.51%, 0.809, and 0.542.",
+    "expected_sources": [
+      { "source_file": "rp4.pdf", "section_title": "Results", "page": 7 }
+    ]
+  },
+  {
+    "id": "q2",
+    "type": "factoid",
+    "question": "What backend graph engine, vector database, and LLM model were used to implement DF-GRAPH?",
+    "ground_truth": "Microsoft GraphRAG (v0.5.0), LanceDB with OpenAI text-embedding-3-small, and GPT-4o (gpt-4o-2024-05-13) at temperature 0.2.",
+    "expected_sources": [
+      { "source_file": "rp4.pdf", "section_title": "Implementation details", "page": 5 }
+    ]
+  },
+  {
+    "id": "q3",
+    "type": "factoid",
+    "question": "What were the average task completion time and clarification queries for DF-GRAPH in the user study?",
+    "ground_truth": "41 seconds average task time and 1.3 clarification queries per task, versus 58 seconds and 3.3 queries for GPT.",
+    "expected_sources": [
+      { "source_file": "rp4.pdf", "section_title": "Efficiency (Behavioral metrics)", "page": 8 }
+    ]
+  },
+  {
+    "id": "q4",
+    "type": "factoid",
+    "question": "Which vulnerability IDs are associated with the Workstation, Web Server, and Database Server/File Server in the example attack scenario?",
+    "ground_truth": "Workstation: CVE-2009-1918. Web Server: CWE89 / CVE-2011-2365. Database Server/File Server: CVE-2003-0252.",
+    "expected_sources": [
+      { "source_file": "rp1.pdf", "section_title": "Example Attack Scenario", "page": 11 }
+    ]
+  },
+  {
+    "id": "q5",
+    "type": "conceptual",
+    "question": "What is the time complexity of Algorithm 1 and Algorithm 2 for merging probabilistic evidence graphs?",
+    "ground_truth": "Algorithm 1 has complexity O(n^2 * e + n^4). Algorithm 2 has complexity O(n^2 * e + n^4 * m), where m is the number of nodes in the attack graph.",
+    "expected_sources": [
+      { "source_file": "rp1.pdf", "section_title": "Complexity Analysis", "page": 10 }
+    ]
+  },
+  {
+    "id": "q6",
+    "type": "factoid",
+    "question": "What coefficient values c are assigned to primary evidence, secondary evidence, and expert knowledge in a probabilistic evidence graph?",
+    "ground_truth": "Primary evidence: 1, secondary evidence: 0.8, and expert knowledge / hypothesis testing: 0.5.",
+    "expected_sources": [
+      { "source_file": "rp1.pdf", "section_title": "Background", "page": 3 }
+    ]
+  },
+  {
+    "id": "q7",
+    "type": "conceptual",
+    "question": "What are the two top-level categories in the Heterogeneous Entity Matching (HEM) taxonomy and their subtypes?",
+    "ground_truth": "Representation heterogeneity (multimodality, format heterogeneity, structural/schema heterogeneity) and Semantic heterogeneity (language/terminology, contextual variability, granularity/resolution, temporal variability, data quality).",
+    "expected_sources": [
+      { "source_file": "rp2.pdf", "section_title": "A framework for classifying HEM", "page": 4 }
+    ]
+  },
+  {
+    "id": "q8",
+    "type": "cross_section",
+    "question": "Why did DeepMatcher perform worse than DITTO and RoTom under synonym injection and column-order shuffling?",
+    "ground_truth": "DeepMatcher relies on static embeddings (GloVe/FastText) causing out-of-vocabulary failures on synonyms, and uses a fixed attribute layout making it brittle to column shuffling, whereas DITTO uses contextual BERT embeddings and RoTom linearizes records with column-name markers.",
+    "expected_sources": [
+      { "source_file": "rp2.pdf", "section_title": "Impact of representation heterogeneity", "page": 19 },
+      { "source_file": "rp2.pdf", "section_title": "Key findings, limitations, and implications", "page": 20 }
+    ]
+  },
+  {
+    "id": "q9",
+    "type": "conceptual",
+    "question": "What are the four main sub-ontologies of the DIALOG framework?",
+    "ground_truth": "Crime Case, Information, Information Location (Evidence Location), and Forensic Resource.",
+    "expected_sources": [
+      { "source_file": "rp3.pdf", "section_title": "DIALOG framework", "page": 2 }
+    ]
+  },
+  {
+    "id": "q10",
+    "type": "factoid",
+    "question": "Which Registry hive and path are used as the example for the RecentDocs key in DIALOG?",
+    "ground_truth": "Hive: SOFTWARE. Path: HKLM\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\RecentDocs.",
+    "expected_sources": [
+      { "source_file": "rp3.pdf", "section_title": "Modeling the registry semantics", "page": 6 }
+    ]
+  },
+  {
+    "id": "q11",
+    "type": "negative",
+    "question": "What was the total GPU training time in hours to fine-tune DF-GRAPH on the Stockholm Stealer dataset?",
+    "ground_truth": "Not found in the provided papers.",
+    "expected_sources": []
+  },
+  {
+    "id": "q12",
+    "type": "negative",
+    "question": "What F1 score did Llama-3-70B achieve on the WDC dataset in the HEM survey?",
+    "ground_truth": "Not found in the provided papers.",
+    "expected_sources": []
+  }
+]
